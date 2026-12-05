@@ -5,6 +5,10 @@ const
    SFImage = X3D .SFImage,
    MFInt32 = X3D .MFInt32;
 
+const
+   canvas  = X3D .createBrowser (),
+   Browser = canvas .browser;
+
 test .concurrent ("constructor", () =>
 {
    const v1 = new SFImage ();
@@ -210,4 +214,32 @@ test .concurrent ("toString", () =>
 
    expect (a .toString ({ style: "CLEAN" })) .toBe ("1 2 3 0x1 0x2");
    expect (b .toString ({ style: "CLEAN" })) .toBe ("2 3 4 0x1 0x2 0x3 0x4 0x5 0x6");
+});
+
+test .concurrent ("Test SFImage connection in PROTO", async () =>
+{
+   const scene = await Browser .createX3DFromString (`#X3D V4.1 utf8
+
+PROFILE Interchange
+
+COMPONENT Core : 2
+
+PROTO Test [
+  inputOutput SFImage image 0 0 0
+]
+{
+  PixelTexture {
+    image IS image
+  }
+}
+
+Test {
+  image 1 1 3
+    0xff
+}
+   `);
+
+   expect (scene .rootNodes) .toHaveLength (1);
+   expect (scene .rootNodes [0] .getNodeTypeName ()) .toBe ("Test");
+   expect (scene .rootNodes [0] .image .equals (new SFImage (1,1,3, new MFInt32 (0xff)))) .toBe (true);
 });
