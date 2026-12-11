@@ -19,6 +19,8 @@ Field 'smooth' in node InlineGeometry has different access type (Spec <=> X3DUOM
 Field SFFloat 'angle' in node ConeEmitter has different value (Spec <=> X3DUOM): 0.785398 !== 0.7854.
 Field 'particleLifetime' in node ParticleSystem has different type (Spec <=> X3DUOM): SFTime !== SFFloat.
 X3DTangentNode: component level differs (Spec <=> X3DUOM): 5 <=> 2.
+CollidableShape number of fields differ (Spec <=> X3DUOM): 10 <=> 9.
+  Where [convexHull] not in X3DUOM.
 Field 'name' in node FloatVertexAttribute has different type (Spec <=> X3DUOM): SFString !== xs:NMTOKEN.
 Field 'name' in node Matrix3VertexAttribute has different type (Spec <=> X3DUOM): SFString !== xs:NMTOKEN.
 Field 'name' in node Matrix4VertexAttribute has different type (Spec <=> X3DUOM): SFString !== xs:NMTOKEN.
