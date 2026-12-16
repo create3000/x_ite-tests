@@ -851,15 +851,23 @@ test .concurrent ("fromXMLString", () =>
 {
    const a = new MFString ();
 
+   // Multiple quoted strings.
    a .fromXMLString (`"1" "2" "3" "4" "5" "6" "7" "9"`);
 
    expect (a) .toHaveLength (8);
    expect (a .equals (new MFString ("1", "2", "3", "4", "5", "6", "7", "9"))) .toBe (true);
 
+   // Single quoted string.
    a .fromXMLString (`"123"`);
 
    expect (a) .toHaveLength (1);
    expect (a .equals (new MFString ("123"))) .toBe (true);
+
+   // Single unquoted string.
+   a .fromXMLString (`abc`);
+
+   expect (a) .toHaveLength (1);
+   expect (a .equals (new MFString ("abc"))) .toBe (true);
 
    expect (() => a .fromXMLString ("")) .toThrow (Error);
 });
