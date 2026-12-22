@@ -925,7 +925,8 @@ for (const [typeName, MFVec3, SFVec3] of arrays)
       expect (a) .toHaveLength (1);
       expect (a .equals (new MFVec3 (new SFVec3 (1, 2, 3)))) .toBe (true);
 
-      expect (() => a .fromXMLString ("")) .toThrow (Error);
+      a .fromXMLString ("");
+      expect (a) .toHaveLength (0);
 
       const s = Browser .currentScene;
 

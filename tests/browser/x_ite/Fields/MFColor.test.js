@@ -259,7 +259,8 @@ test .concurrent ("fromXMLString", () =>
    expect (a) .toHaveLength (1);
    expect (a .equals (new MFColor (new SFColor (.1, .2, .3)))) .toBe (true);
 
-   expect (() => a .fromXMLString ("")) .toThrow (Error);
+   a .fromXMLString ("");
+   expect (a) .toHaveLength (0);
 });
 
 test .concurrent ("enumerate", () =>

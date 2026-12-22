@@ -822,7 +822,8 @@ test .concurrent ("fromXMLString", () =>
    expect (a) .toHaveLength (1);
    expect (a .equals (new MFInt32 (123))) .toBe (true);
 
-   expect (() => a .fromXMLString ("")) .toThrow (Error);
+   a .fromXMLString ("");
+   expect (a) .toHaveLength (0);
 });
 
 test .concurrent ("enumerate", () =>

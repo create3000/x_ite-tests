@@ -844,7 +844,8 @@ test .concurrent ("fromXMLString", () =>
    expect (a) .toHaveLength (1);
    expect (a .equals (new MFDouble (123.456))) .toBe (true);
 
-   expect (() => a .fromXMLString ("")) .toThrow (Error);
+   a .fromXMLString ("");
+   expect (a) .toHaveLength (0);
 
    const s = Browser .currentScene;
 

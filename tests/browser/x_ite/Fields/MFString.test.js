@@ -869,7 +869,8 @@ test .concurrent ("fromXMLString", () =>
    expect (a) .toHaveLength (1);
    expect (a .equals (new MFString ("abc"))) .toBe (true);
 
-   expect (() => a .fromXMLString ("")) .toThrow (Error);
+   a .fromXMLString ("");
+   expect (a) .toHaveLength (0);
 });
 
 test .concurrent ("toString", () =>

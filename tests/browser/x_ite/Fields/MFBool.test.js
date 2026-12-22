@@ -827,7 +827,8 @@ test .concurrent ("fromXMLString", () =>
    expect (a) .toHaveLength (1);
    expect (a .equals (new MFBool (false))) .toBe (true);
 
-   expect (() => a .fromXMLString ("")) .toThrow (Error);
+   a .fromXMLString ("");
+   expect (a) .toHaveLength (0);
 
    a .fromXMLString ("TRUE FALSE TRUE FALSE TRUE TRUE FALSE FALSE");
 

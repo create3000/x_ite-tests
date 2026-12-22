@@ -832,7 +832,8 @@ test .concurrent ("fromXMLString", () =>
    expect (a) .toHaveLength (1);
    expect (a .equals (new MFImage (new SFImage (1, 2, 3, new MFInt32 (4,5))))) .toBe (true);
 
-   expect (() => a .fromXMLString ("")) .toThrow (Error);
+   a .fromXMLString ("");
+   expect (a) .toHaveLength (0);
 
    expect (() => a .fromXMLString ("1 2 3 4 foo 6 7 8")) .toThrow (Error);
 });

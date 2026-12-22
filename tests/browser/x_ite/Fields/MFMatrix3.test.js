@@ -228,7 +228,8 @@ for (const [, MFMatrix3, SFMatrix3] of arrays)
       expect (a) .toHaveLength (1);
       expect (a .equals (new MFMatrix3 (new SFMatrix3 (1, 2, 3, 4, 5, 6, 7, 8, 9)))) .toBe (true);
 
-      expect (() => a .fromXMLString ("")) .toThrow (Error);
+      a .fromXMLString ("");
+      expect (a) .toHaveLength (0);
    });
 
    test .concurrent ("enumerate", () =>
