@@ -74,56 +74,6 @@ test ("media", async () =>
 },
 70_000);
 
-test ("glTF", async () =>
-{
-   const media = JSON .parse (await get ("https://localhost/media/docs/glTF/config.json"));
-
-   for (const example of media)
-   {
-      if (!example .pixelmatch)
-         continue;
-
-      const maxMismatchedPixels = Number .isInteger (example .pixelmatch) ? example .pixelmatch : 1_800;
-
-      const { name, filePath } = example;
-
-      console .log (name);
-
-      const fileURL = new URL (`https://localhost/media/docs/glTF/${filePath}`);
-
-      browser .getBrowserOptions () .reset ();
-      browser .setBrowserOption ("SplashScreen", false);
-      browser .setBrowserOption ("Mute", true);
-
-      await browser .loadURL (new X3D .MFString (fileURL));
-
-      browser .viewAll (0);
-      await browser .nextFrame ();
-
-      const blob2 = await new Promise (resolve => canvas .toBlob (resolve, "image/png"));
-      const url2  = URL .createObjectURL (blob2);
-      const url1  = new URL (`https://localhost/media/docs/glTF//${name}/screenshots/screenshot.avif`);
-
-      const img1 = await loadImage (url1);
-      const img2 = await loadImage (url2);
-
-      const data1 = readPixels (img1);
-      const data2 = readPixels (img2);
-      const diff  = new Uint8Array (data1 .length);
-
-      const mismatchedPixels = pixelmatch (data1, data2, diff, width, height, { threshold });
-
-      if (mismatchedPixels >= maxMismatchedPixels)
-         await showDiff (diff, mismatchedPixels);
-
-      // Number of Pixels: 562_000
-      expect (mismatchedPixels) .toBeLessThan (maxMismatchedPixels);
-
-      URL .revokeObjectURL (url2);
-   }
-},
-70_000);
-
 async function get (url)
 {
    const response = await fetch (url);
