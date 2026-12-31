@@ -22,12 +22,12 @@
   "dependencies": {
     "@testing-library/dom": "^10.4.2",
     "@vitest/browser-playwright": "^5.1.2",
-    "fast-xml-parser": "^5.12.1",
+    "fast-xml-parser": "^5.12.2",
     "shell-tools": "^1.1.9"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "eslint": "^10.16.0",
-    "globals": "^17.15.0"
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1"
   }
 }
