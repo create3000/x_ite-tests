@@ -263,7 +263,7 @@ test .concurrent ("onerror-listener", () => new Promise ((resolve, reject) =>
 {
    const canvas = $(`<x3d-canvas></x3d-canvas>`);
 
-   canvas .attr ("src", "https://www.example.com/does-not-exist");
+   canvas .attr ("src", "https://www.example.com/does-not-exist.x3d");
 
    canvas [0] .addEventListener ("initialized", () => reject ("onerror"));
    canvas [0] .addEventListener ("error", function (event)
@@ -286,7 +286,7 @@ test .concurrent ("onerror-event", () => new Promise ((resolve, reject) =>
 {
    const canvas = $(`<x3d-canvas></x3d-canvas>`);
 
-   canvas .attr ("src", "https://www.example.com/does-not-exist");
+   canvas .attr ("src", "https://www.example.com/does-not-exist.x3d");
 
    canvas .on ("initialized", () => reject ("onerror"));
    canvas .on ("error", function (event)
@@ -309,7 +309,7 @@ test .concurrent ("onerror-property", () => new Promise ((resolve, reject) =>
 {
    const canvas = $(`<x3d-canvas></x3d-canvas>`);
 
-   canvas .attr ("src", "https://www.example.com/does-not-exist");
+   canvas .attr ("src", "https://www.example.com/does-not-exist.x3d");
 
    canvas [0] .oninitialized = reject;
    canvas [0] .onerror = function (event)

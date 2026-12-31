@@ -290,7 +290,7 @@ test .concurrent ("onerror-attribute", () => new Promise ((resolve, reject) =>
 
    expect (window .onerror2) .toHaveBeenCalledTimes (0);
 
-   canvas .attr ("src", "https://www.example.com/does-not-exist");
+   canvas .attr ("src", "https://www.example.com/does-not-exist.x3d");
 
    canvas [0] .addEventListener ("initialized", () => reject ("onerror"));
    canvas [0] .addEventListener ("error", function (event)
@@ -408,7 +408,7 @@ test .concurrent ("multi-url-property", () => new Promise ((resolve, reject) =>
       canvas  = $(`<x3d-canvas></x3d-canvas>`),
       Browser = canvas .prop ("browser");
 
-   const url = new X3D .MFString ("https://example.com/does-not-exist", `data:model/x3d-xml,
+   const url = new X3D .MFString ("https://example.com/does-not-exist.x3d", `data:model/x3d-xml,
 <X3D profile='Interchange' version='4.0'>
    <Scene>
       <Shape></Shape>
